@@ -45,7 +45,7 @@ struct HomeView: View {
     }
 }
 
-#if DEBUG
+#if DEBUG && compiler(>=6.4)
 @available(macOS 27, *)
 #Preview("Home", arguments: [LoadState.loaded, .loading, PreviewObjectPool.failedLoadState]) {
     state in
@@ -60,7 +60,9 @@ struct HomeView: View {
     .environment(\.skipsEntranceAnimations, true)
     .environment(\.colorScheme, .dark)
 }
+#endif
 
+#if DEBUG
 #Preview("No consoles") {
     NavigationStack {
         HomeView(

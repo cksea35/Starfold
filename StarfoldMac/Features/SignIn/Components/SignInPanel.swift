@@ -38,7 +38,7 @@ struct SignInPanel: View {
     }
 }
 
-#if DEBUG
+#if DEBUG && compiler(>=6.4)
 @available(macOS 27, *)
 #Preview("Sign-in panel", arguments: PreviewObjectPool.signInSteps) { step in
     SignInPanel(step: step) {}

@@ -14,7 +14,7 @@ let upcomingFeatures: [SwiftSetting] = [
 
 let package = Package(
     name: "StreamKit",
-    platforms: [.macOS(.v26), .iOS(.v26), .visionOS(.v26), .tvOS(.v26)],
+    platforms: [.macOS(.v15), .iOS(.v26), .visionOS(.v26), .tvOS(.v26)],
     products: [
         .library(name: "StreamKit", targets: ["StreamKit"])
     ],

@@ -21,16 +21,22 @@ struct MainToolbar: ToolbarContent {
             }
         }
 
-        ToolbarSpacer(.flexible)
-
-        ToolbarItem(placement: .primaryAction) {
-            ClockView()
-                .padding(.horizontal, dimensions.spaceSmall)
+        if #available(macOS 26, *) {
+            ToolbarSpacer(.flexible)
+            clockItem.sharedBackgroundVisibility(.hidden)
+        } else {
+            clockItem
         }
-        .sharedBackgroundVisibility(.hidden)
 
         ToolbarItem(placement: .primaryAction) {
             settingsLink
+        }
+    }
+
+    private var clockItem: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            ClockView()
+                .padding(.horizontal, dimensions.spaceSmall)
         }
     }
 

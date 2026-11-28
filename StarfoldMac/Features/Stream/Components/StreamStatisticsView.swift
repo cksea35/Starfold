@@ -28,7 +28,7 @@ struct StreamStatisticsView: View {
         .font(.caption.monospacedDigit())
         .fixedSize()
         .padding(dimensions.spaceMedium)
-        .glassEffect(in: .rect(cornerRadius: dimensions.cornerRadiusMedium))
+        .streamOverlayBackground(in: RoundedRectangle(cornerRadius: dimensions.cornerRadiusMedium))
         .environment(\.colorScheme, .dark)
     }
 

@@ -21,27 +21,35 @@ struct StreamControlBar: View {
     let onClose: () -> Void
 
     var body: some View {
-        GlassEffectContainer(spacing: dimensions.spaceSmall) {
-            HStack(spacing: dimensions.spaceSmall) {
-                guideButton
-
-                statisticsToggle
-
-                PictureMenu(settingsViewModel: settingsViewModel, streamViewModel: streamViewModel)
-
-                if let pictureInPicture {
-                    pictureInPictureButton(pictureInPicture)
-                }
-
-                fullScreenButton
-
-                disconnectButton
+        Group {
+            if #available(macOS 26, *) {
+                GlassEffectContainer(spacing: dimensions.spaceSmall) { controls }
+            } else {
+                controls
             }
-            .labelStyle(.iconOnly)
-            .buttonStyle(.glass)
-            .controlSize(.large)
         }
         .environment(\.colorScheme, .dark)
+    }
+
+    private var controls: some View {
+        HStack(spacing: dimensions.spaceSmall) {
+            guideButton
+
+            statisticsToggle
+
+            PictureMenu(settingsViewModel: settingsViewModel, streamViewModel: streamViewModel)
+
+            if let pictureInPicture {
+                pictureInPictureButton(pictureInPicture)
+            }
+
+            fullScreenButton
+
+            disconnectButton
+        }
+        .labelStyle(.iconOnly)
+        .controlSize(.large)
+        .streamControlButtonStyle()
     }
 
     private func pictureInPictureButton(_ pictureInPicture: StreamPictureInPicture) -> some View {

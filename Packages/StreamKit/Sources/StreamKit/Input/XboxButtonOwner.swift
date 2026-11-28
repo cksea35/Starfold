@@ -13,7 +13,7 @@ public enum XboxButtonOwner: Sendable, Equatable {
     case unknown
 }
 
-#if !os(tvOS)
+#if !os(tvOS) && compiler(>=6.4)
 @available(macOS 27.0, iOS 27.0, visionOS 27.0, *)
 extension XboxButtonOwner {
     init(inAppAction: GCControllerHomeButtonSettingsManager.InAppAction) {

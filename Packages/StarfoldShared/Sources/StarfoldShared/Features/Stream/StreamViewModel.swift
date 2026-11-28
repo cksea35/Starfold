@@ -217,8 +217,15 @@ public final class StreamViewModel {
         renderer.systemVideoPresenter.setPacing(settings.pacing)
         renderer.systemVideoPresenter.layer.videoGravity = settings.videoGravity
 
-        if let dynamicRange = settings.dynamicRange {
-            renderer.systemVideoPresenter.layer.preferredDynamicRange = dynamicRange
+        if let highRange = settings.prefersHighDynamicRange {
+            let layer = renderer.systemVideoPresenter.layer
+            if #available(macOS 26, *) {
+                layer.preferredDynamicRange = highRange ? .high : .standard
+            } else {
+                #if os(macOS)
+                layer.wantsExtendedDynamicRangeContent = highRange
+                #endif
+            }
         }
 
         if let enhancements = settings.enhancements {
@@ -227,11 +234,25 @@ public final class StreamViewModel {
     }
 
     private func observeSettings() {
-        settingsTask = Task { [weak self] in
-            for await settings in Observations({ self?.playbackSettings }) {
-                guard let self, let settings, !hasEnded else { return }
+        if #available(macOS 26, *) {
+            settingsTask = Task { [weak self] in
+                for await settings in Observations({ self?.playbackSettings }) {
+                    guard let self, let settings, !hasEnded else { return }
 
-                configure(for: settings)
+                    configure(for: settings)
+                }
+            }
+        } else {
+            let (changes, continuation) = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
+            continuation.yield(())
+            settingsTask = Task { [weak self] in
+                for await _ in changes {
+                    guard let self, !hasEnded, !Task.isCancelled else { return }
+                    let current = withObservationTracking { playbackSettings } onChange: {
+                        continuation.yield(())
+                    }
+                    configure(for: current)
+                }
             }
         }
     }

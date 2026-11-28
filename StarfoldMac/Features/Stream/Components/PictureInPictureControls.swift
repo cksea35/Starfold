@@ -37,7 +37,7 @@ struct PictureInPictureControls: View {
             .help(Text("stream.pictureInPicture.disconnect.tooltip"))
         }
         .labelStyle(.iconOnly)
-        .buttonStyle(.glass)
+        .streamControlButtonStyle()
         .environment(\.colorScheme, .dark)
         .padding(dimensions.spaceXXSmall)
     }

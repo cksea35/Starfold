@@ -35,7 +35,7 @@ struct PictureMenu: View {
         .fixedSize()
         .frame(width: dimensions.pictureMenuWidth, height: dimensions.pictureMenuHeight)
         .contentShape(.capsule)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .streamOverlayBackground(in: Capsule(), interactive: true)
     }
 
     private var upscalingToggle: some View {

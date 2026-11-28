@@ -9,13 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>下载 Mac 版</b></a>
-  ·
   <a href="#从源码构建"><b>从源码构建</b></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/macOS-26-black" alt="macOS 26">
+  <img src="https://img.shields.io/badge/macOS-15%2B-black" alt="macOS 15+">
   <img src="https://img.shields.io/badge/iOS-26-black" alt="iOS 26">
   <img src="https://img.shields.io/badge/iPadOS-26-black" alt="iPadOS 26">
   <img src="https://img.shields.io/badge/visionOS-26-black" alt="visionOS 26">
@@ -99,11 +97,21 @@
 
 ## 使用要求
 
-macOS 26、iOS 26、iPadOS 26、visionOS 26 或 tvOS 26 及以上版本。
+macOS 15、iOS 26、iPadOS 26、visionOS 26 或 tvOS 26 及以上版本。
 
 ## 从源码构建
 
-需要 Xcode 27 或更新版本。
+本分支支持在 macOS Sequoia 上构建和运行 Starfold。已在搭载 Apple 芯片、运行 macOS 15.7.9 的 Mac 上使用 Xcode 26.3 构建，并实测 Xbox 远程游戏。安装并启动一次 Xcode 后，在终端中运行：
+
+```sh
+git clone --branch macos-sequoia --single-branch https://github.com/cksea35/Starfold.git
+cd Starfold
+xcodebuild -project Starfold.xcodeproj -scheme StarfoldMac -configuration Release \
+  -destination 'platform=macOS' -derivedDataPath build CODE_SIGN_IDENTITY=- build
+open build/Build/Products/Release/Starfold.app
+```
+
+其他 Apple 平台按上游项目的说明使用 Xcode 27 或更新版本。
 
 1. 克隆仓库，打开 `Starfold.xcodeproj`。
 2. 选择 `StarfoldMac`、`StarfoldiOS`、`StarfoldVision` 或 `StarfoldTV` scheme。

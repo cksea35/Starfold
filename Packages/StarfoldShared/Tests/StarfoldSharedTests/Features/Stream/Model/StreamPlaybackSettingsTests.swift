@@ -94,7 +94,7 @@ struct StreamPlaybackSettingsTests {
         )
 
         // Then
-        #expect(settings.dynamicRange == (isToneMapping ? .high : .standard))
+        #expect(settings.prefersHighDynamicRange == isToneMapping)
         #expect(
             settings.enhancements
                 == RenderEnhancements(
@@ -116,7 +116,7 @@ struct StreamPlaybackSettingsTests {
         )
 
         // Then
-        #expect(settings.dynamicRange == nil)
+        #expect(settings.prefersHighDynamicRange == nil)
     }
 
     @Test

@@ -61,7 +61,7 @@ struct LibraryView: View {
     }
 }
 
-#if DEBUG
+#if DEBUG && compiler(>=6.4)
 @available(macOS 27, *)
 #Preview("Library", arguments: [LoadState.loaded, .loading, PreviewObjectPool.failedLoadState]) {
     state in
@@ -72,7 +72,9 @@ struct LibraryView: View {
     .frame(width: 1180, height: 820)
     .environment(\.colorScheme, .dark)
 }
+#endif
 
+#if DEBUG
 #Preview("No cloud gaming") {
     NavigationStack {
         LibraryView(libraryViewModel: PreviewObjectPool.libraryViewModel(access: .unavailable)) {

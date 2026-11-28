@@ -17,7 +17,7 @@ struct XboxButtonSettingsSource {
 extension XboxButtonSettingsSource {
     @MainActor
     init?() {
-        #if os(tvOS)
+        #if os(tvOS) || compiler(<6.4)
         return nil
         #else
         guard #available(macOS 27.0, iOS 27.0, visionOS 27.0, *) else { return nil }

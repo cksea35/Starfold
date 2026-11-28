@@ -51,7 +51,7 @@ struct SystemDialogView: View {
     }
 }
 
-#if DEBUG
+#if DEBUG && compiler(>=6.4)
 @available(macOS 27, *)
 #Preview("Game dialog", arguments: PreviewObjectPool.systemDialogs) { dialog in
     @Previewable @State var streamViewModel = PreviewObjectPool.streamViewModel(

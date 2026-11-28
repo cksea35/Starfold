@@ -6,7 +6,6 @@
 //
 
 import AVFoundation
-import QuartzCore
 import StreamKit
 
 struct StreamPlaybackSettings: Equatable, Sendable {
@@ -37,10 +36,10 @@ struct StreamPlaybackSettings: Equatable, Sendable {
         isToneMappingEnabled && isHDRDisplay == true
     }
 
-    var dynamicRange: CALayer.DynamicRange? {
+    var prefersHighDynamicRange: Bool? {
         guard isHDRDisplay != nil else { return nil }
 
-        return isToneMappingHDR ? .high : .standard
+        return isToneMappingHDR
     }
 
     var enhancements: RenderEnhancements? {

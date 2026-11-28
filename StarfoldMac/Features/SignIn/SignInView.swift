@@ -32,7 +32,7 @@ struct SignInView: View {
     }
 }
 
-#if DEBUG
+#if DEBUG && compiler(>=6.4)
 @available(macOS 27, *)
 #Preview("Sign-in sheet", arguments: PreviewObjectPool.signInPhases) { phase in
     SignInView(signInViewModel: PreviewObjectPool.signInViewModel(phase: phase))

@@ -10,7 +10,7 @@ import Testing
 
 @testable import StreamKit
 
-#if os(macOS)
+#if os(macOS) && compiler(>=6.4)
 struct XboxButtonOwnerTests {
     @available(macOS 27.0, *)
     @Test(arguments: [

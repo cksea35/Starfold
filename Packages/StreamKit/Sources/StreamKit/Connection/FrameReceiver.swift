@@ -35,7 +35,7 @@ final class FrameReceiver: NSObject, LKRTCVideoRenderer, @unchecked Sendable {
             rtpTimestamp: UInt32(bitPattern: frame.timeStamp),
             arrival: CACurrentMediaTime()
         )
-        let (sink, onFrame) = lock.withLock { (sink, onFrame) }
+        let (sink, onFrame) = lock.withLock { (self.sink, self.onFrame) }
         sink?.render(buffer.pixelBuffer, timing: timing)
 
         onFrame?(timing)

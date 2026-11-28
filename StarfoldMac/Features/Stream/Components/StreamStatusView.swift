@@ -55,7 +55,7 @@ struct StreamStatusView: View {
     }
 }
 
-#if DEBUG
+#if DEBUG && compiler(>=6.4)
 @available(macOS 27, *)
 #Preview(
     "Stream status",

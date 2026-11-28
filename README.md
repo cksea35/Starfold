@@ -9,13 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download for Mac</b></a>
-  ·
   <a href="#build-from-source"><b>Build from source</b></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/macOS-26-black" alt="macOS 26">
+  <img src="https://img.shields.io/badge/macOS-15%2B-black" alt="macOS 15+">
   <img src="https://img.shields.io/badge/iOS-26-black" alt="iOS 26">
   <img src="https://img.shields.io/badge/iPadOS-26-black" alt="iPadOS 26">
   <img src="https://img.shields.io/badge/visionOS-26-black" alt="visionOS 26">
@@ -101,11 +99,21 @@
 
 ## Requirements
 
-macOS 26, iOS 26, iPadOS 26, visionOS 26 or tvOS 26 or later.
+macOS 15, iOS 26, iPadOS 26, visionOS 26 or tvOS 26 or later.
 
 ## Build from source
 
-Requires Xcode 27 or later.
+This branch supports building and running Starfold on macOS Sequoia. Xbox Remote Play was tested on an Apple silicon Mac running macOS 15.7.9 with Xcode 26.3. Install and open Xcode once, then run these commands in Terminal to build a locally signed Mac app.
+
+```sh
+git clone --branch macos-sequoia --single-branch https://github.com/cksea35/Starfold.git
+cd Starfold
+xcodebuild -project Starfold.xcodeproj -scheme StarfoldMac -configuration Release \
+  -destination 'platform=macOS' -derivedDataPath build CODE_SIGN_IDENTITY=- build
+open build/Build/Products/Release/Starfold.app
+```
+
+For the other Apple platforms, upstream specifies Xcode 27 or later.
 
 1. Clone the repository and open `Starfold.xcodeproj`.
 2. Choose the `StarfoldMac`, `StarfoldiOS`, `StarfoldVision` or `StarfoldTV` scheme.
